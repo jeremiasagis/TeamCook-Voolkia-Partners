@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Propuesta TeamCook × Voolkia — Piloto 6 meses</title>
+<style>
+  :root {
+    --tc-primary: #7B5BA6;
+    --tc-primary-dark: #5F4185;
+    --tc-primary-soft: #EDE5F5;
+    --tc-gold: #F2D49C;
+    --tc-gold-soft: #FAEBCB;
+    --tc-cream: #FFFBF5;
+    --tc-dark: #2A1F3D;
+    --tc-text: #3D3149;
+    --tc-muted: #7A6E85;
+    --tc-line: #E8DFD3;
+    --chef-yellow: #F5C542;
+    --chef-yellow-soft: #FFF3C4;
+    --chef-red: #E74C3C;
+    --chef-red-soft: #FBDDD8;
+    --chef-blue: #3B82C4;
+    --chef-blue-soft: #D6E7F5;
+    --chef-green: #7CB342;
+    --chef-green-soft: #E1EFCF;
+    --chef-white: #E8F0F5;
+    --chef-black: #3D3149;
+    --voolkia-orange: #F26A2E;
+    --voolkia-orange-soft: #FDEEE4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--tc-cream);
+    color: var(--tc-text);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== LAYOUT ===== */
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ===== SIDEBAR ===== */
+  .sidebar {
+    background: var(--tc-dark);
+    color: var(--tc-cream);
+    padding: 32px 24px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 251, 245, 0.08);
+  }
+
+  .sidebar-brand {
+    padding: 8px 16px 20px;
+    border-bottom: 1px solid rgba(255, 251, 245, 0.1);
+    margin-bottom: 24px;
+  }
+  .sidebar-brand .logo-img {
+    height: 56px;
+    width: auto;
+    max-width: 100%;
+    display: block;
+    margin-bottom: 14px;
+  }
+  .sidebar-brand .partner {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--voolkia-orange);
+    font-weight: 700;
+  }
+  .sidebar-brand .partner .separator {
+    color: rgba(255, 251, 245, 0.4);
+    margin: 0 6px;
+  }
+
+  .sidebar-title {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 251, 245, 0.5);
+    padding: 0 16px 12px;
+  }
+
+  .sidebar-nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    color: rgba(255, 251, 245, 0.75);
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    position: relative;
+  }
+  .sidebar-nav a:hover {
+    background: rgba(255, 251, 245, 0.06);
+    color: var(--tc-cream);
+  }
+  .sidebar-nav a.active {
+    background: var(--tc-primary);
+    color: var(--tc-cream);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(123, 91, 166, 0.3);
+  }
+  .sidebar-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 20px;
+    background: var(--tc-gold);
+    border-radius: 0 3px 3px 0;
+  }
+  .sidebar-nav a .num {
+    font-size: 10px;
+    font-weight: 700;
+    background: rgba(255, 251, 245, 0.08);
+    color: rgba(255, 251, 245, 0.6);
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sidebar-nav a.active .num {
+    background: var(--tc-gold);
+    color: var(--tc-dark);
+  }
+
+  .sidebar-footer {
+    margin-top: 32px;
+    padding: 20px 16px;
+    border-top: 1px solid rgba(255, 251, 245, 0.1);
+    font-size: 11px;
+    color: rgba(255, 251, 245, 0.45);
+    line-height: 1.6;
+  }
+  .sidebar-footer strong {
+    color: var(--tc-gold);
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 10px;
+    margin-bottom: 4px;
+  }
+
+  /* ===== CONTENT ===== */
+  .content {
+    padding: 48px 64px 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  section {
+    margin-bottom: 72px;
+    scroll-margin-top: 20px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--tc-primary);
+    background: var(--tc-gold-soft);
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .eyebrow.voolkia { color: var(--voolkia-orange); background: var(--voolkia-orange-soft); }
+  .eyebrow.yellow { color: #B8830B; background: var(--chef-yellow-soft); }
+  .eyebrow.red { color: #A82F22; background: var(--chef-red-soft); }
+  .eyebrow.blue { color: #245E96; background: var(--chef-blue-soft); }
+  .eyebrow.green { color: #4F7A2A; background: var(--chef-green-soft); }
+
+  h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--tc-dark);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 18px;
+  }
+  h2 em {
+    color: var(--tc-primary);
+    font-style: italic;
+  }
+  h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--tc-dark);
+    margin-bottom: 8px;
+  }
+  p { margin-bottom: 16px; }
+  .lead-p {
+    font-size: 17px;
+    color: var(--tc-text);
+    max-width: 720px;
+    margin-bottom: 32px;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, var(--tc-primary) 0%, var(--tc-primary-dark) 55%, #4B2F70 100%);
+    color: var(--tc-cream);
+    padding: 56px 48px 48px;
+    border-radius: 28px;
+    margin-bottom: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -30%;
+    right: -8%;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, var(--tc-gold) 0%, transparent 65%);
+    opacity: 0.28;
+    pointer-events: none;
+  }
+  .hero-emojis {
+    font-size: 22px;
+    letter-spacing: 12px;
+    margin-bottom: 20px;
+    opacity: 0.75;
+    position: relative;
+  }
+  .hero .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 16px;
+    background: rgba(255, 251, 245, 0.15);
+    border: 1px solid rgba(255, 251, 245, 0.28);
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .hero .badge .voolkia-tag { color: var(--tc-gold); }
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .hero h1 em {
+    color: var(--tc-gold);
+    font-style: italic;
+  }
+  .hero .subtitle {
+    font-size: 22px;
+    font-weight: 500;
+    opacity: 0.9;
+    margin-bottom: 32px;
+    position: relative;
+  }
+  .hero .lead {
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 640px;
+    opacity: 0.95;
+    position: relative;
+  }
+  .hero-chefs {
+    display: flex;
+    gap: 8px;
+    margin-top: 36px;
+    position: relative;
+    z-index: 2;
+  }
+  .hero-chefs img {
+    width: 72px;
+    height: 72px;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
+    animation: float 4s ease-in-out infinite;
+  }
+  .hero-chefs img:nth-child(1) { animation-delay: 0s; }
+  .hero-chefs img:nth-child(2) { animation-delay: 0.4s; }
+  .hero-chefs img:nth-child(3) { animation-delay: 0.8s; }
+  .hero-chefs img:nth-child(4) { animation-delay: 1.2s; }
+  .hero-chefs img:nth-child(5) { animation-delay: 1.6s; }
+  .hero-chefs img:nth-child(6) { animation-delay: 2s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 251, 245, 0.2);
+    font-size: 13px;
+    opacity: 0.92;
+    position: relative;
+  }
+  .hero-meta strong {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 4px;
+    font-weight: 700;
+  }
+
+  /* ===== QUE ES TEAMCOOK ===== */
+  .specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 32px;
+    list-style: none;
+  }
+  .specs li {
+    background: white;
+    border: 1px solid var(--tc-line);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--tc-text);
+    font-weight: 500;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .stat-card {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 16px;
+    padding: 22px 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  .stat-card:nth-child(1)::before { background: var(--chef-yellow); }
+  .stat-card:nth-child(2)::before { background: var(--chef-red); }
+  .stat-card:nth-child(3)::before { background: var(--chef-green); }
+  .stat-card:nth-child(4)::before { background: var(--chef-blue); }
+  .stat-card:nth-child(5)::before { background: var(--tc-primary); }
+  .stat-card:nth-child(6)::before { background: var(--voolkia-orange); }
+  .stat-value {
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--tc-dark);
+    letter-spacing: -0.025em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--tc-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  /* ===== SINERGIA ===== */
+  .synergy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .synergy-card {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 18px;
+    padding: 26px 22px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+  .synergy-card:hover { transform: translateY(-2px); }
+  .synergy-card.vk { border-top: 5px solid var(--voolkia-orange); background: linear-gradient(180deg, var(--voolkia-orange-soft) 0%, white 40%); }
+  .synergy-card.tc { border-top: 5px solid var(--tc-primary); background: linear-gradient(180deg, var(--tc-primary-soft) 0%, white 40%); }
+  .synergy-card.client { border-top: 5px solid var(--chef-yellow); background: linear-gradient(180deg, var(--chef-yellow-soft) 0%, white 40%); }
+  .synergy-card .tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--tc-muted);
+    margin-bottom: 12px;
+  }
+  .synergy-card h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--tc-dark);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .synergy-card p {
+    font-size: 14px;
+    color: var(--tc-text);
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  /* ===== USOS ===== */
+  .uses-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .use-card {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 18px;
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .use-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(123, 91, 166, 0.1);
+  }
+  .use-card .use-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+  .use-card .use-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .use-card:nth-child(1) .use-icon { background: var(--chef-yellow-soft); }
+  .use-card:nth-child(2) .use-icon { background: var(--chef-red-soft); }
+  .use-card:nth-child(3) .use-icon { background: var(--chef-green-soft); }
+  .use-card:nth-child(4) .use-icon { background: var(--chef-blue-soft); }
+  .use-card h3 {
+    font-size: 18px;
+    margin: 0;
+  }
+  .use-splits {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .use-split {
+    padding: 13px 15px;
+    border-radius: 12px;
+    background: var(--tc-cream);
+    border-left: 3px solid var(--tc-primary);
+  }
+  .use-split.external { border-left-color: var(--voolkia-orange); }
+  .use-split .split-tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--tc-primary);
+    margin-bottom: 4px;
+  }
+  .use-split.external .split-tag { color: var(--voolkia-orange); }
+  .use-split .split-text {
+    font-size: 13.5px;
+    color: var(--tc-text);
+    line-height: 1.55;
+  }
+
+  /* ===== COMO SE JUEGA (kitchen) ===== */
+  .kitchen {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 22px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: stretch;
+    position: relative;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .kitchen-side {
+    padding: 18px;
+    border-radius: 14px;
+  }
+  .kitchen-side.left { background: var(--chef-red-soft); }
+  .kitchen-side.right { background: var(--chef-green-soft); }
+  .kitchen-side h4 {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--tc-dark);
+    margin-bottom: 4px;
+  }
+  .kitchen-side .side-desc {
+    font-size: 12px;
+    color: var(--tc-muted);
+    margin-bottom: 14px;
+  }
+  .kitchen-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .kitchen-item .icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .kitchen-item .content-inner {
+    flex: 1;
+  }
+  .kitchen-item .name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tc-dark);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .kitchen-item .desc {
+    font-size: 12px;
+    color: var(--tc-muted);
+    line-height: 1.4;
+  }
+  .kitchen-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px;
+    position: relative;
+  }
+  .kitchen-bar::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    bottom: 10%;
+    width: 3px;
+    background: var(--tc-primary);
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+  .kitchen-bar .bar-label {
+    background: var(--tc-primary);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    z-index: 1;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .kitchen-facts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .kitchen-fact {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+  }
+  .kitchen-fact .big {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--tc-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .kitchen-fact .small {
+    font-size: 11px;
+    color: var(--tc-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  /* ===== ESCENARIOS ===== */
+  .scenarios {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .scenario {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 22px;
+    align-items: start;
+    transition: transform 0.2s ease;
+  }
+  .scenario:hover { transform: translateX(4px); }
+  .scenario-num {
+    color: white;
+    border-radius: 14px;
+    padding: 16px 12px;
+    text-align: center;
+  }
+  .scenario:nth-child(1) .scenario-num { background: linear-gradient(135deg, var(--chef-yellow), #E5B22C); }
+  .scenario:nth-child(2) .scenario-num { background: linear-gradient(135deg, var(--tc-primary), var(--tc-primary-dark)); }
+  .scenario:nth-child(3) .scenario-num { background: linear-gradient(135deg, var(--voolkia-orange), #D9541F); }
+  .scenario-num .n {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1;
+    display: block;
+  }
+  .scenario-num .l {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.9;
+    margin-top: 6px;
+    display: block;
+    font-weight: 700;
+  }
+  .scenario h4 {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--tc-dark);
+    margin-bottom: 8px;
+    line-height: 1.35;
+  }
+  .scenario p {
+    font-size: 14px;
+    color: var(--tc-text);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ===== PILARES ===== */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .pillar {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 18px;
+    padding: 22px 24px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+  .pillar:hover { transform: translateY(-3px); }
+  .pillar-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .pillar-chef {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.1));
+  }
+  .pillar-code {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 6px;
+  }
+  .pillar:nth-child(1) .pillar-code { background: var(--chef-yellow); color: var(--tc-dark); }
+  .pillar:nth-child(2) .pillar-code { background: var(--chef-blue); color: white; }
+  .pillar:nth-child(3) .pillar-code { background: var(--chef-white); color: var(--tc-dark); }
+  .pillar:nth-child(4) .pillar-code { background: var(--chef-red); color: white; }
+  .pillar:nth-child(5) .pillar-code { background: var(--chef-green); color: white; }
+  .pillar:nth-child(6) .pillar-code { background: var(--chef-black); color: var(--tc-gold); }
+  .pillar h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .pillar .pillar-desc {
+    font-size: 12.5px;
+    color: var(--tc-muted);
+    margin-bottom: 14px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .pillar-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pillar-skills span {
+    font-size: 11px;
+    background: var(--tc-cream);
+    color: var(--tc-text);
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid var(--tc-line);
+    font-weight: 500;
+  }
+
+  /* ===== COMPETENCIAS ===== */
+  .comp-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .comp {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 14px;
+    padding: 20px 14px;
+    text-align: center;
+    transition: transform 0.2s ease;
+  }
+  .comp:hover { transform: translateY(-3px); }
+  .comp .icon {
+    font-size: 28px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .comp .name {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--tc-dark);
+    line-height: 1.3;
+  }
+
+  /* ===== MODELO ===== */
+  .model {
+    counter-reset: model;
+    list-style: none;
+  }
+  .model li {
+    counter-increment: model;
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 18px;
+    padding: 24px 28px 24px 80px;
+    margin-bottom: 12px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+  .model li:hover { transform: translateX(4px); }
+  .model li::before {
+    content: counter(model);
+    position: absolute;
+    left: 24px;
+    top: 22px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--tc-primary), var(--tc-primary-dark));
+    color: white;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+  }
+  .model li strong {
+    display: block;
+    font-size: 16px;
+    color: var(--tc-dark);
+    margin-bottom: 6px;
+  }
+  .model li p {
+    font-size: 14px;
+    margin: 0;
+    color: var(--tc-text);
+    line-height: 1.6;
+  }
+  .model li .amount {
+    background: var(--tc-gold-soft);
+    color: var(--tc-primary-dark);
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 14px;
+  }
+
+  /* ===== ROI ===== */
+  .roi-hero {
+    background: linear-gradient(135deg, var(--tc-primary) 0%, var(--tc-primary-dark) 100%);
+    color: white;
+    border-radius: 22px;
+    padding: 32px;
+    margin-bottom: 24px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .roi-hero::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--tc-gold) 0%, transparent 65%);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+  .roi-hero-item {
+    position: relative;
+  }
+  .roi-hero-item .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.75;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .roi-hero-item .value {
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .roi-hero-item .value.gold {
+    color: var(--tc-gold);
+  }
+  .roi-hero-item .sub {
+    font-size: 12px;
+    opacity: 0.75;
+  }
+
+  .roi-scenarios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .roi-scenario {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 16px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .roi-scenario::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+  }
+  .roi-scenario:nth-child(1)::before { background: var(--chef-yellow); }
+  .roi-scenario:nth-child(2)::before { background: var(--voolkia-orange); }
+  .roi-scenario:nth-child(3)::before { background: var(--chef-green); }
+  .roi-scenario .roi-tag {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--tc-muted);
+    margin-bottom: 8px;
+  }
+  .roi-scenario .roi-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--tc-dark);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .roi-scenario .roi-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--tc-line);
+    color: var(--tc-text);
+  }
+  .roi-scenario .roi-line:last-child { border: none; padding-top: 10px; margin-top: 6px; border-top: 2px solid var(--tc-primary); font-weight: 700; color: var(--tc-primary); font-size: 15px; }
+  .roi-scenario .roi-line .l { color: var(--tc-muted); }
+
+  .sim-wrap {
+    background: white;
+    border: 1px solid var(--tc-line);
+    border-radius: 16px;
+    padding: 8px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table th {
+    text-align: left;
+    padding: 14px 16px;
+    background: var(--tc-cream);
+    color: var(--tc-dark);
+    font-weight: 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--tc-line);
+  }
+  table th:not(:first-child) { text-align: right; }
+  table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--tc-line);
+    color: var(--tc-text);
+  }
+  table td:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  table tr:last-child td { border-bottom: none; }
+  table tr.total td {
+    background: var(--tc-gold-soft);
+    font-weight: 700;
+    color: var(--tc-primary-dark);
+    font-size: 15px;
+  }
+  table tr.roi-row td {
+    background: linear-gradient(135deg, var(--tc-primary) 0%, var(--tc-primary-dark) 100%);
+    color: white;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  table tr.roi-row td:first-child { color: var(--tc-gold); }
+
+  .disclaimer {
+    font-size: 12.5px;
+    color: var(--tc-muted);
+    margin-top: 14px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ===== IP + PROXIMOS PASOS ===== */
+  .ip-note {
+    background: var(--tc-dark);
+    color: var(--tc-cream);
+    padding: 26px 30px;
+    border-radius: 18px;
+    margin-top: 24px;
+    font-size: 13.5px;
+    line-height: 1.65;
+    position: relative;
+    overflow: hidden;
+  }
+  .ip-note::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--tc-gold);
+  }
+  .ip-note strong {
+    color: var(--tc-gold);
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+  }
+
+  .steps {
+    list-style: none;
+    counter-reset: steps;
+  }
+  .steps li {
+    counter-increment: steps;
+    padding: 18px 0 18px 60px;
+    border-bottom: 1px solid var(--tc-line);
+    position: relative;
+  }
+  .steps li::before {
+    content: counter(steps);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--tc-gold), #E5B22C);
+    color: var(--tc-dark);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .steps li strong {
+    color: var(--tc-dark);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15.5px;
+  }
+  .steps li span {
+    font-size: 13.5px;
+    color: var(--tc-muted);
+    line-height: 1.55;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    margin-top: 64px;
+    padding: 32px;
+    background: linear-gradient(135deg, var(--tc-primary), var(--tc-primary-dark));
+    color: var(--tc-cream);
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: "🍅 🥬 🧅 🍞 🍔 🍅 🥬 🍔";
+    position: absolute;
+    top: 12px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.4;
+    letter-spacing: 8px;
+  }
+  footer p {
+    margin: 0;
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  footer .tagline {
+    font-size: 20px;
+    font-weight: 700;
+    font-style: italic;
+    color: var(--tc-gold);
+    margin-top: 10px;
+    margin-bottom: 0;
+  }
+
+  /* Print */
+  @media print {
+    body { background: white; }
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .content { padding: 24px; max-width: 100%; }
+    .hero, section { break-inside: avoid; }
+    .stat-card, .use-card, .pillar, .comp, .scenario, .synergy-card, .roi-scenario { break-inside: avoid; }
+    .hero-chefs img { animation: none; }
+  }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; height: auto; }
+    .content { padding: 24px 20px; max-width: 100%; }
+    .hero h1 { font-size: 32px; }
+    .stats-grid, .synergy-grid, .comp-grid { grid-template-columns: 1fr 1fr; }
+    .uses-grid, .pillars-grid, .roi-scenarios { grid-template-columns: 1fr; }
+    .scenario { grid-template-columns: 1fr; }
+    .kitchen { grid-template-columns: 1fr; }
+    .kitchen-bar { padding: 20px; }
+    .kitchen-bar::before { top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 3px; transform: none; }
+    .roi-hero { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <img class="logo-img" src="logo-teamcook.png" alt="TeamCook">
+      <span class="partner">Propuesta<span class="separator">·</span>Voolkia</span>
+    </div>
+
+    <div class="sidebar-title">Índice</div>
+    <ul class="sidebar-nav">
+      <li><a href="#intro" data-target="intro"><span class="num">01</span>Bienvenida</a></li>
+      <li><a href="#producto" data-target="producto"><span class="num">02</span>Qué es TeamCook</a></li>
+      <li><a href="#sinergia" data-target="sinergia"><span class="num">03</span>Dónde vemos sinergia</a></li>
+      <li><a href="#usos" data-target="usos"><span class="num">04</span>Los 4 usos</a></li>
+      <li><a href="#juego" data-target="juego"><span class="num">05</span>Cómo se juega</a></li>
+      <li><a href="#escenarios" data-target="escenarios"><span class="num">06</span>Escenarios reales</a></li>
+      <li><a href="#pilares" data-target="pilares"><span class="num">07</span>Soft skills</a></li>
+      <li><a href="#reporte" data-target="reporte"><span class="num">08</span>Reporte con IA</a></li>
+      <li><a href="#modelo" data-target="modelo"><span class="num">09</span>Modelo del piloto</a></li>
+      <li><a href="#roi" data-target="roi"><span class="num">10</span>ROI para Voolkia</a></li>
+      <li><a href="#pasos" data-target="pasos"><span class="num">11</span>Próximos pasos</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <strong>Contacto</strong>
+      Jeremías Agis · TeamCook<br>
+      consultas@teamcookgame.com<br>
+      teamcookgame.com
+    </div>
+  </aside>
+
+  <!-- ===== CONTENT ===== -->
+  <main class="content">
+
+    <!-- HERO -->
+    <header class="hero" id="intro">
+      <div class="hero-emojis">🍅 🥬 🧅 🍞 🍔 🥕</div>
+      <div class="badge">
+        <span>TeamCook</span>
+        <span style="opacity:.6">×</span>
+        <span class="voolkia-tag">Voolkia</span>
+      </div>
+      <h1>Cuando jugamos juntos, <em>ganamos todos.</em></h1>
+      <p class="subtitle">Propuesta de colaboración — Piloto 6 meses</p>
+      <p class="lead">Una propuesta para integrar TeamCook al portafolio de Voolkia y transformar la forma en que sus equipos y los de sus clientes aprenden, colaboran y muestran su potencial. Gamificación + IA como palanca para desarrollo, assessment, team-building y apertura de nuevas cuentas.</p>
+
+      <div class="hero-chefs">
+        <img src="https://www.teamcookgame.com/assets/chef-yellow-spoon.png" alt="Chef amarillo">
+        <img src="https://www.teamcookgame.com/assets/chef-blue-burger.png" alt="Chef azul">
+        <img src="https://www.teamcookgame.com/assets/chef-white-plate.png" alt="Chef blanco">
+        <img src="https://www.teamcookgame.com/assets/chef-red-salad.png" alt="Chef rojo">
+        <img src="https://www.teamcookgame.com/assets/chef-green-pizza.png" alt="Chef verde">
+        <img src="https://www.teamcookgame.com/assets/chef-black-pan.png" alt="Chef negro">
+      </div>
+
+      <div class="hero-meta">
+        <div><strong>Para</strong>Julieta (RRHH) · Uriel (Legales) · Valeria Yano (CCO)</div>
+        <div><strong>De</strong>Jeremías Agis · TeamCook</div>
+        <div><strong>Fecha</strong>Julio 2026</div>
+      </div>
+    </header>
+
+    <!-- QUE ES TEAMCOOK -->
+    <section id="producto">
+      <span class="eyebrow">La herramienta</span>
+      <h2>¿Qué es <em>TeamCook</em>?</h2>
+      <p class="lead-p">Una simulación gamificada online donde equipos de 2 a 6 personas gestionan una cocina bajo presión. Mientras juegan, nuestra IA captura cada interacción para generar diagnósticos reales de comportamiento, comunicación y liderazgo. Sin fricción, sin instalación, con reporte automático al finalizar.</p>
+
+      <ul class="specs">
+        <li>🖥️ Sin instalación · Se juega desde el navegador</li>
+        <li>⏱️ Sesiones de 30 a 90 minutos</li>
+        <li>🌐 100% online o presencial</li>
+        <li>🤖 Reporte de IA automático post-partida</li>
+        <li>🌎 Español e inglés</li>
+      </ul>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">+300</div>
+          <div class="stat-label">Equipos jugaron</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">+1.800</div>
+          <div class="stat-label">Personas participaron</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">+90%</div>
+          <div class="stat-label">Engagement</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">+62,8</div>
+          <div class="stat-label">NPS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">4,52<span style="font-size:20px;opacity:.7">/5</span></div>
+          <div class="stat-label">Experiencia general</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">89%</div>
+          <div class="stat-label">Aplicabilidad al trabajo</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SINERGIA -->
+    <section id="sinergia">
+      <span class="eyebrow voolkia">Por qué esta colaboración</span>
+      <h2>Dónde vemos <em>sinergia</em></h2>
+      <p class="lead-p">Voolkia tiene canal comercial, credibilidad B2B y relación con clientes de primera línea. TeamCook tiene un producto validado, ticket bajo, alto engagement y un reporte de IA que aporta valor único. Juntar ambas cosas abre oportunidades concretas en tres frentes.</p>
+
+      <div class="synergy-grid">
+        <div class="synergy-card vk">
+          <div class="tag">Para Voolkia</div>
+          <h4>Diferenciación + upsell fácil</h4>
+          <p>Un producto novedoso, con ticket bajo y margen alto, que se incorpora a propuestas comerciales sin fricción. Ideal para calentar cuentas frías y acompañar deals de tecnología con un componente de talento y experiencia.</p>
+        </div>
+        <div class="synergy-card tc">
+          <div class="tag">Para TeamCook</div>
+          <h4>Canal + validación B2B</h4>
+          <p>Acceso a un pipeline de clientes B2B ya construido y a una red comercial sólida. Cada implementación fortalece el posicionamiento del producto en el mercado corporativo.</p>
+        </div>
+        <div class="synergy-card client">
+          <div class="tag">Para los clientes</div>
+          <h4>Experiencia + insight de talento</h4>
+          <p>Una herramienta que activa cohesión de equipos y a la vez entrega diagnósticos accionables sobre comportamiento, comunicación y liderazgo. Doble valor difícil de encontrar en una sola pieza.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 USOS -->
+    <section id="usos">
+      <span class="eyebrow yellow">Los usos</span>
+      <h2>Cuatro formas de usar TeamCook en <em>Voolkia</em></h2>
+      <p class="lead-p">Cada uso tiene una lectura interna (colaboradores propios de Voolkia, incluidos los asignados a clientes) y una lectura externa (clientes actuales, prospectos y cuentas nuevas). Muchas veces lo interno también sirve comercialmente: un workshop gratuito a un área del cliente con la que todavía no hay negocio abre puerta y construye relación.</p>
+
+      <div class="uses-grid">
+
+        <div class="use-card">
+          <div class="use-header">
+            <div class="use-icon">📚</div>
+            <h3>Capacitación y desarrollo</h3>
+          </div>
+          <div class="use-splits">
+            <div class="use-split">
+              <span class="split-tag">Interno</span>
+              <div class="split-text">Formación de líderes, onboarding de nuevos ingresos, entrenamiento de equipos técnicos en soft skills críticas como comunicación, delegación y decisiones bajo presión.</div>
+            </div>
+            <div class="use-split external">
+              <span class="split-tag">Externo</span>
+              <div class="split-text">Programas de desarrollo para áreas específicas del cliente. Complemento perfecto para propuestas de learning corporativo o academias internas.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="use-card">
+          <div class="use-header">
+            <div class="use-icon">🎯</div>
+            <h3>Assessment y detección de potencial</h3>
+          </div>
+          <div class="use-splits">
+            <div class="use-split">
+              <span class="split-tag">Interno</span>
+              <div class="split-text">Identificación de talento con potencial de liderazgo dentro de Voolkia, insumos para planes de sucesión y decisiones de promoción con base observable.</div>
+            </div>
+            <div class="use-split external">
+              <span class="split-tag">Externo</span>
+              <div class="split-text">Assessment de talento para procesos de reclutamiento del cliente, mapeo de talento interno con reportes accionables y feedback basado en comportamiento real.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="use-card">
+          <div class="use-header">
+            <div class="use-icon">🤝</div>
+            <h3>Team-building con propósito</h3>
+          </div>
+          <div class="use-splits">
+            <div class="use-split">
+              <span class="split-tag">Interno</span>
+              <div class="split-text">Cohesión de equipos de Voolkia asignados a clientes, integración de nuevos ingresos, encuentros de squads distribuidos y equipos remotos.</div>
+            </div>
+            <div class="use-split external">
+              <span class="split-tag">Externo</span>
+              <div class="split-text">Eventos corporativos, offsites, kickoffs de proyectos y celebraciones. Team-building con impacto medible: la sesión termina con un reporte real, no solo con una foto grupal.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="use-card">
+          <div class="use-header">
+            <div class="use-icon">🌱</div>
+            <h3>Prospectar y abrir relación</h3>
+          </div>
+          <div class="use-splits">
+            <div class="use-split external">
+              <span class="split-tag">Externo</span>
+              <div class="split-text">Workshops gratuitos para cuentas objetivo o áreas del cliente con las que Voolkia todavía no tiene negocio. Un ice-breaker de alto valor que abre conversación, muestra capacidades y construye relación antes de vender.</div>
+            </div>
+            <div class="use-split external">
+              <span class="split-tag">Bonus</span>
+              <div class="split-text">La demo funciona como puerta de entrada para vender después tecnología, servicios de Voolkia o el propio TeamCook. Un CAC muy bajo con conversión medible.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- COMO SE JUEGA -->
+    <section id="juego">
+      <span class="eyebrow red">La mecánica</span>
+      <h2>Una cocina <em>partida en dos.</em></h2>
+      <p class="lead-p">Una barra al medio divide el equipo. Cada lado tiene la mitad de lo que necesitás. Para que salga el plato, tienen que colaborar. Esto es lo que hace observable las dinámicas reales de un equipo: comunicación, delegación, ownership, respuesta al caos.</p>
+
+      <div class="kitchen">
+        <div class="kitchen-side left">
+          <h4>Lado izquierdo</h4>
+          <div class="side-desc">Cocción y entrega</div>
+          <div class="kitchen-item">
+            <span class="icon">🍲</span>
+            <div class="content-inner">
+              <span class="name">2 ollas</span>
+              <span class="desc">Para sopas. 2 minutos exactos de cocción.</span>
+            </div>
+          </div>
+          <div class="kitchen-item">
+            <span class="icon">🔪</span>
+            <div class="content-inner">
+              <span class="name">Tabla de cortar</span>
+              <span class="desc">Cebolla y lechuga. 2 segundos por corte.</span>
+            </div>
+          </div>
+          <div class="kitchen-item">
+            <span class="icon">🚪</span>
+            <div class="content-inner">
+              <span class="name">Puerta de entrega</span>
+              <span class="desc">El cliente espera del otro lado.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kitchen-bar">
+          <div class="bar-label">Barra<br>Punto de pase</div>
+        </div>
+
+        <div class="kitchen-side right">
+          <h4>Lado derecho</h4>
+          <div class="side-desc">Preparación y emplatado</div>
+          <div class="kitchen-item">
+            <span class="icon">🍳</span>
+            <div class="content-inner">
+              <span class="name">2 sartenes</span>
+              <span class="desc">Para hamburguesas. 2 minutos exactos.</span>
+            </div>
+          </div>
+          <div class="kitchen-item">
+            <span class="icon">🔪</span>
+            <div class="content-inner">
+              <span class="name">Tabla de cortar</span>
+              <span class="desc">Pan y tomate. 2 segundos por corte.</span>
+            </div>
+          </div>
+          <div class="kitchen-item">
+            <span class="icon">🍽️</span>
+            <div class="content-inner">
+              <span class="name">Área de emplatado</span>
+              <span class="desc">Donde se arma el plato antes de pasarlo.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kitchen-facts">
+        <div class="kitchen-fact">
+          <div class="big">12</div>
+          <div class="small">Jugadores por sesión</div>
+        </div>
+        <div class="kitchen-fact">
+          <div class="big">5–10'</div>
+          <div class="small">Por partida</div>
+        </div>
+        <div class="kitchen-fact">
+          <div class="big">🔥</div>
+          <div class="small">Sorpresas inesperadas</div>
+        </div>
+        <div class="kitchen-fact">
+          <div class="big">∞</div>
+          <div class="small">Casos posibles</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCENARIOS -->
+    <section id="escenarios">
+      <span class="eyebrow green">En la práctica</span>
+      <h2>Tres escenarios <em>concretos</em></h2>
+
+      <div class="scenarios">
+        <div class="scenario">
+          <div class="scenario-num"><span class="n">1</span><span class="l">Interno</span></div>
+          <div>
+            <h4>Voolkia organiza un team-building para su equipo asignado a Arcos</h4>
+            <p>Un squad de 12 colaboradores de Voolkia que trabaja en el cliente hace una sesión de 60 minutos. Sirve para cohesión y a la vez el reporte de IA le da a Voolkia información valiosa sobre dinámicas internas del equipo, sin costo adicional. Uso del plan mensual interno.</p>
+          </div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-num"><span class="n">2</span><span class="l">Comercial</span></div>
+          <div>
+            <h4>Voolkia integra TeamCook a una propuesta comercial existente</h4>
+            <p>Un cliente activo pide una capacitación para su equipo. Voolkia cobra <strong>USD 588 por el workshop</strong>. Costo TeamCook: USD 49 por la sesión facilitada. <strong>Voolkia captura USD 539 de margen (91,7%)</strong>, con un producto que el cliente valora y recuerda.</p>
+          </div>
+        </div>
+
+        <div class="scenario">
+          <div class="scenario-num"><span class="n">3</span><span class="l">Prospecting</span></div>
+          <div>
+            <h4>Voolkia usa una demo gratuita para abrir cuenta nueva</h4>
+            <p>Voolkia quiere entrar a una empresa donde todavía no tiene relación. Ofrece un workshop gratuito de 45 minutos con TeamCook al área de People o Talento del prospecto. Si en 6 meses se cierra cualquier negocio en esa cuenta, Voolkia paga la demo (USD 79). Si no se cierra nada, no se paga. Alineación total de incentivos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 PILARES -->
+    <section id="pilares">
+      <span class="eyebrow blue">Lo que activa el juego</span>
+      <h2>El mapa de <em>soft skills</em></h2>
+      <p class="lead-p">Seis pilares y más de veinte habilidades que se ponen en juego en cada partida. La cocina bajo presión de TeamCook no es un pretexto: es el escenario donde estas capacidades emergen y se hacen observables.</p>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-header">
+            <img class="pillar-chef" src="https://www.teamcookgame.com/assets/chef-yellow-spoon.png" alt="">
+            <div>
+              <span class="pillar-code">The Blueprint</span>
+              <h3>Arquitectura de Equipo</h3>
+            </div>
+          </div>
+          <div class="pillar-desc">La organización previa para que la cocina no sea un caos.</div>
+          <div class="pillar-skills">
+            <span>Roles</span><span>Delegación</span><span>Visión sistémica</span><span>Pensamiento estratégico</span><span>Planificación</span>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <img class="pillar-chef" src="https://www.teamcookgame.com/assets/chef-blue-burger.png" alt="">
+            <div>
+              <span class="pillar-code">The Bridge</span>
+              <h3>Comunicación de Alto Impacto</h3>
+            </div>
+          </div>
+          <div class="pillar-desc">La conexión necesaria entre miembros del equipo.</div>
+          <div class="pillar-skills">
+            <span>Comunicación asertiva</span><span>Escucha activa</span><span>Feedback en tiempo real</span><span>Gestión de conflictos</span>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <img class="pillar-chef" src="https://www.teamcookgame.com/assets/chef-white-plate.png" alt="">
+            <div>
+              <span class="pillar-code">The Driver</span>
+              <h3>Liderazgo y Talento</h3>
+            </div>
+          </div>
+          <div class="pillar-desc">Cómo se gestiona el factor humano para elevar al equipo.</div>
+          <div class="pillar-skills">
+            <span>Liderazgo situacional</span><span>Gestión de equipos</span><span>Desarrollo de talento</span><span>Inteligencia emocional</span><span>Accountability</span>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <img class="pillar-chef" src="https://www.teamcookgame.com/assets/chef-red-salad.png" alt="">
+            <div>
+              <span class="pillar-code">The Engine</span>
+              <h3>Agilidad y Respuesta</h3>
+            </div>
+          </div>
+          <div class="pillar-desc">Reaccionar y aprender sobre la marcha cuando el tiempo corre.</div>
+          <div class="pillar-skills">
+            <span>Decisiones bajo presión</span><span>Resolución de problemas</span><span>Adaptabilidad</span><span>Agilidad de aprendizaje</span>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <img class="pillar-chef" src="https://www.teamcookgame.com/assets/chef-green-pizza.png" alt="">
+            <div>
+              <span class="pillar-code">The Standard</span>
+              <h3>Excelencia en la Ejecución</h3>
+            </div>
+          </div>
+          <div class="pillar-desc">El rigor técnico y la orientación al éxito del proyecto.</div>
+          <div class="pillar-skills">
+            <span>Orientación a resultados</span><span>Atención al detalle</span><span>Gestión de tiempos</span><span>Pensamiento crítico</span>
+          </div>
+        </div>
+
+        <div class="pillar">
+          <div class="pillar-header">
+            <img class="pillar-chef" src="https://www.teamcookgame.com/assets/chef-black-pan.png" alt="">
+            <div>
+              <span class="pillar-code">The Value</span>
+              <h3>Innovación y Cliente</h3>
+            </div>
+          </div>
+          <div class="pillar-desc">El valor agregado y la mentalidad de mejora continua.</div>
+          <div class="pillar-skills">
+            <span>Innovación y mejora</span><span>Orientación al cliente</span><span>Colaboración radical</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 COMPETENCIAS -->
+    <section id="reporte">
+      <span class="eyebrow">Reporte Assessment / Talent</span>
+      <h2>Las 7 competencias que evaluamos con <em>IA</em></h2>
+      <p class="lead-p">Cada sesión genera un reporte automático con Composite Score por dimensión y evidencia citada del transcript. Este es el insumo diferencial: assessment observable en un formato que hasta ahora requería procesos de días o semanas.</p>
+
+      <div class="comp-grid">
+        <div class="comp"><span class="icon">♟️</span><div class="name">Strategic Thinking</div></div>
+        <div class="comp"><span class="icon">⚡</span><div class="name">Drive & Initiative</div></div>
+        <div class="comp"><span class="icon">⚙️</span><div class="name">Operational Excellence</div></div>
+        <div class="comp"><span class="icon">🚀</span><div class="name">Leadership Readiness</div></div>
+        <div class="comp"><span class="icon">🤝</span><div class="name">Social Impact</div></div>
+        <div class="comp"><span class="icon">🌱</span><div class="name">Adaptabilidad</div></div>
+        <div class="comp"><span class="icon">🧠</span><div class="name">Learning Agility</div></div>
+        <div class="comp"><span class="icon">🎯</span><div class="name">Composite Score</div></div>
+      </div>
+    </section>
+
+    <!-- MODELO -->
+    <section id="modelo">
+      <span class="eyebrow voolkia">Modelo del piloto</span>
+      <h2>Cómo lo <em>estructuramos</em></h2>
+      <p class="lead-p">Un piloto liviano de 6 meses, con entrada baja y upside compartido. La lógica: bajar la fricción para arrancar, dejar espacio para que Voolkia use el producto en distintos escenarios, y revisar en el mes 5 con datos reales.</p>
+
+      <ol class="model">
+        <li>
+          <strong>Uso libre interno con nómina Voolkia — <span class="amount">USD 300 / mes</span></strong>
+          <p>Empleados propios de Voolkia, incluidos los que están asignados a clientes. Flat fee mensual sin tope de participantes ni sesiones internas.</p>
+        </li>
+        <li>
+          <strong>Sesiones facilitadas para clientes de Voolkia — <span class="amount">USD 49 / sesión</span></strong>
+          <p>Aplica a clientes activos o nuevos. La facilitación puede ser mía o de alguien del equipo de PPC (u otra área que Voolkia designe). El precio que Voolkia le cobra al cliente final queda a su criterio y el margen es enteramente de Voolkia.</p>
+        </li>
+        <li>
+          <strong>Demos gratuitas para prospectos — <span class="amount">Pay if close · USD 79</span></strong>
+          <p>Voolkia puede ofrecer demos sin costo a prospectos u oportunidades comerciales. Si en los 6 meses siguientes se cierra cualquier negocio en esa cuenta (TeamCook u otros servicios), se paga USD 79 por la demo. Si no se cierra nada, no se debe nada.</p>
+        </li>
+        <li>
+          <strong>Reportes de IA — <span class="amount">Pack de 5 reportes · USD 25</span></strong>
+          <p>Los reportes de talento generados por IA se compran en packs de 5 unidades a USD 25 (USD 5 por reporte). Es un complemento opcional según cada cliente o caso de uso.</p>
+        </li>
+        <li>
+          <strong>Piloto de 6 meses con review en mes 5</strong>
+          <p>El acuerdo tiene un horizonte de 6 meses. En el mes 5 nos sentamos con datos reales de uso y ajustamos términos para la renovación.</p>
+        </li>
+      </ol>
+
+      <div class="ip-note">
+        <strong>Nota de propiedad intelectual</strong>
+        TeamCook (marca, código, metodología y materiales) es propiedad intelectual de Jeremías Agis y se usa bajo licencia de uso comercial no exclusiva. Voolkia figura como cliente-partner en materiales de TeamCook con reciprocidad. Los detalles finos de esta cláusula pueden formalizarse con Uriel.
+      </div>
+    </section>
+
+    <!-- ROI -->
+    <section id="roi">
+      <span class="eyebrow yellow">ROI para Voolkia</span>
+      <h2>El <em>margen</em> por workshop vendido</h2>
+      <p class="lead-p">Con un precio de venta base de <strong>USD 588 por workshop</strong> (ticket mínimo típico para talleres corporativos), la ecuación económica para Voolkia es contundente: retiene entre 88% y 92% de margen bruto por sesión, dependiendo de si el cliente compra reportes de IA o no.</p>
+
+      <div class="roi-hero">
+        <div class="roi-hero-item">
+          <div class="label">Precio venta</div>
+          <div class="value">USD 588</div>
+          <div class="sub">Por workshop al cliente</div>
+        </div>
+        <div class="roi-hero-item">
+          <div class="label">Costo TeamCook</div>
+          <div class="value">USD 49</div>
+          <div class="sub">Por sesión facilitada</div>
+        </div>
+        <div class="roi-hero-item">
+          <div class="label">Margen Voolkia</div>
+          <div class="value gold">USD 539</div>
+          <div class="sub">Por workshop</div>
+        </div>
+        <div class="roi-hero-item">
+          <div class="label">Ratio ROI</div>
+          <div class="value gold">12×</div>
+          <div class="sub">Sobre costo TeamCook</div>
+        </div>
+      </div>
+
+      <div class="roi-scenarios">
+        <div class="roi-scenario">
+          <div class="roi-tag">Escenario A — Sólo sesión</div>
+          <div class="roi-title">Workshop simple sin reportes</div>
+          <div class="roi-line"><span class="l">Cobra al cliente</span><span>USD 588</span></div>
+          <div class="roi-line"><span class="l">Costo TeamCook</span><span>USD 49</span></div>
+          <div class="roi-line"><span class="l">Margen</span><span>USD 539 (91,7%)</span></div>
+        </div>
+
+        <div class="roi-scenario">
+          <div class="roi-tag">Escenario B — Con reportes</div>
+          <div class="roi-title">Workshop + pack de 5 reportes IA</div>
+          <div class="roi-line"><span class="l">Cobra al cliente</span><span>USD 700</span></div>
+          <div class="roi-line"><span class="l">Costo TeamCook</span><span>USD 74</span></div>
+          <div class="roi-line"><span class="l">Margen</span><span>USD 626 (89,4%)</span></div>
+        </div>
+
+        <div class="roi-scenario">
+          <div class="roi-tag">Escenario C — Programa</div>
+          <div class="roi-title">3 sesiones + reportes por cliente</div>
+          <div class="roi-line"><span class="l">Cobra al cliente</span><span>USD 1.900</span></div>
+          <div class="roi-line"><span class="l">Costo TeamCook</span><span>USD 172</span></div>
+          <div class="roi-line"><span class="l">Margen</span><span>USD 1.728 (91%)</span></div>
+        </div>
+      </div>
+
+      <div class="sim-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Proyección semestre</th>
+              <th>Conservador</th>
+              <th>Moderado</th>
+              <th>Agresivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Workshops vendidos</td>
+              <td>10</td>
+              <td>25</td>
+              <td>50</td>
+            </tr>
+            <tr>
+              <td>Ingresos Voolkia (× USD 588)</td>
+              <td>USD 5.880</td>
+              <td>USD 14.700</td>
+              <td>USD 29.400</td>
+            </tr>
+            <tr>
+              <td>Costo uso interno (USD 300 × 6)</td>
+              <td>USD 1.800</td>
+              <td>USD 1.800</td>
+              <td>USD 1.800</td>
+            </tr>
+            <tr>
+              <td>Costo sesiones facilitadas</td>
+              <td>USD 490</td>
+              <td>USD 1.225</td>
+              <td>USD 2.450</td>
+            </tr>
+            <tr>
+              <td>Total inversión Voolkia</td>
+              <td>USD 2.290</td>
+              <td>USD 3.025</td>
+              <td>USD 4.250</td>
+            </tr>
+            <tr class="total">
+              <td>Margen bruto Voolkia</td>
+              <td>USD 3.590</td>
+              <td>USD 11.675</td>
+              <td>USD 25.150</td>
+            </tr>
+            <tr class="roi-row">
+              <td>ROI sobre inversión</td>
+              <td>1,6×</td>
+              <td>3,9×</td>
+              <td>5,9×</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="disclaimer">Cifras orientativas basadas en un precio de venta mínimo de USD 588 por workshop. No incluye ingresos incrementales por venta de reportes IA (opcional), ni el valor comercial indirecto de las demos gratuitas que abran cuentas nuevas para servicios de tecnología de Voolkia.</p>
+    </section>
+
+    <!-- PROXIMOS PASOS -->
+    <section id="pasos">
+      <span class="eyebrow">Próximos pasos</span>
+      <h2>Cómo <em>arrancamos</em></h2>
+
+      <ol class="steps">
+        <li>
+          <strong>Reunión de alineación</strong>
+          <span>Cerrar detalles con Julieta, Uriel y Valeria. Revisar términos, resolver dudas y ajustar lo que haga falta.</span>
+        </li>
+        <li>
+          <strong>Firma del acuerdo del piloto</strong>
+          <span>Documento simple que refleje los 5 puntos y la nota de propiedad intelectual. Uriel puede acompañar la revisión legal.</span>
+        </li>
+        <li>
+          <strong>Sesión de onboarding con Voolkia</strong>
+          <span>Presentación del producto a los equipos que lo van a usar comercialmente. Materiales de venta y guión de demo listos para el equipo comercial.</span>
+        </li>
+        <li>
+          <strong>Primer uso interno + primeros movimientos comerciales</strong>
+          <span>Arrancamos con una sesión interna de Voolkia como marca de largada, y en paralelo empezamos a activar los primeros casos con clientes y prospectos.</span>
+        </li>
+        <li>
+          <strong>Review en el mes 5</strong>
+          <span>Reunión con datos reales de uso, aprendizajes del semestre y definición de términos de renovación.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p><strong>TeamCook</strong> · Jeremías Agis · consultas@teamcookgame.com · teamcookgame.com</p>
+      <p class="tagline">Cuando jugamos juntos, ganamos todos.</p>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Scroll spy — resalta la sección activa en el sidebar
+  const links = document.querySelectorAll('.sidebar-nav a');
+  const sections = Array.from(links).map(link => document.getElementById(link.dataset.target)).filter(Boolean);
+
+  function setActive() {
+    let current = sections[0];
+    const scrollPos = window.scrollY + 120;
+    for (const section of sections) {
+      if (section.offsetTop <= scrollPos) current = section;
+    }
+    links.forEach(link => {
+      link.classList.toggle('active', link.dataset.target === current.id);
+    });
+  }
+  window.addEventListener('scroll', setActive);
+  setActive();
+</script>
+
+</body>
+</html>
